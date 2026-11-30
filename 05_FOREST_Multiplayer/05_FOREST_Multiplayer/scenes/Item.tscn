@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cu5f4ja6qklhc"]
+
+[ext_resource type="Script" uid="uid://6flwmedpow71" path="res://scenes/item_world.gd" id="1_j3wwg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e85br"]
+radius = 5.385165
+
+[node name="Item" type="Node2D" unique_id=338416214]
+script = ExtResource("1_j3wwg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=737587518]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1702558418]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=739012860]
+rotation = 0.017453292
+shape = SubResource("CircleShape2D_e85br")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

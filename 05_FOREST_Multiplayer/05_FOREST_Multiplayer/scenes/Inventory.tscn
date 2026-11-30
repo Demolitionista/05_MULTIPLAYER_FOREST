@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b0qyeb1pv8i43"]
+
+[ext_resource type="Script" uid="uid://bsov7rn0lgfdf" path="res://scenes/inventory.gd" id="1_kh8if"]
+[ext_resource type="Texture2D" uid="uid://eske2tpinva" path="res://assets/ramka.png" id="2_elp5n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_elp5n"]
+atlas = ExtResource("2_elp5n")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brmsw"]
+atlas = ExtResource("2_elp5n")
+region = Rect2(16, 0, 16, 16)
+
+[node name="Inventory" type="CanvasLayer" unique_id=879434284 node_paths=PackedStringArray("grid")]
+script = ExtResource("1_kh8if")
+grid = NodePath("MarginContainer/GridContainer")
+slot_texture = SubResource("AtlasTexture_elp5n")
+active_slot_texture = SubResource("AtlasTexture_brmsw")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=908317634]
+offset_right = 64.0
+offset_bottom = 52.0
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=376299695]
+layout_mode = 2
+columns = 4

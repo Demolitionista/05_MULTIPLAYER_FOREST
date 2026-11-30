@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://cq17umr2yxjy0"]
+
+[ext_resource type="Texture2D" uid="uid://eske2tpinva" path="res://assets/ramka.png" id="1_6vj5h"]
+[ext_resource type="FontFile" uid="uid://docn8gc40snbw" path="res://assets/ComicoroRu_0.ttf" id="1_c3d4l"]
+[ext_resource type="Script" uid="uid://uc6l7j61nbo3" path="res://scripts/network_ui.gd" id="1_gwic1"]
+[ext_resource type="PackedScene" uid="uid://dnjgoicq1i5hd" path="res://scenes/Player.tscn" id="2_7kytg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc424"]
+atlas = ExtResource("1_6vj5h")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f06e6"]
+texture = SubResource("AtlasTexture_vc424")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iexmx"]
+atlas = ExtResource("1_6vj5h")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3hspn"]
+texture = SubResource("AtlasTexture_iexmx")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgq3d"]
+atlas = ExtResource("1_6vj5h")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_02x1f"]
+texture = SubResource("AtlasTexture_vgq3d")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6vj5h"]
+load_path = "res://.godot/imported/ramka.png-f1d5dafac239db32a7c2c0b55a9962d5.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3d4l"]
+atlas = SubResource("CompressedTexture2D_6vj5h")
+region = Rect2(17, 1, 14, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gwic1"]
+texture = SubResource("AtlasTexture_c3d4l")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.5372549, 0.5764706, 0.99215686, 0.8235294)
+
+[sub_resource type="Theme" id="Theme_e85br"]
+Button/fonts/font = ExtResource("1_c3d4l")
+Button/styles/hover = SubResource("StyleBoxTexture_f06e6")
+Button/styles/normal = SubResource("StyleBoxTexture_3hspn")
+Button/styles/pressed = SubResource("StyleBoxTexture_02x1f")
+LineEdit/fonts/font = ExtResource("1_c3d4l")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_gwic1")
+
+[node name="NetworkUi" type="CanvasLayer" unique_id=1579513319 node_paths=PackedStringArray("ip_input", "name_input")]
+script = ExtResource("1_gwic1")
+player_scene = ExtResource("2_7kytg")
+ip_input = NodePath("Menu/IPInput")
+name_input = NodePath("Menu/NameInput")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=545838432]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -113.0
+offset_right = 184.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1.2032688e-06, 0, 0.54036504, 0.25882354)
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=953669688]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -54.0
+offset_right = 50.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_e85br")
+alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="Menu" unique_id=931990588]
+layout_mode = 2
+placeholder_text = "Name"
+alignment = 1
+max_length = 6
+
+[node name="HostBtn" type="Button" parent="Menu" unique_id=1348988641]
+layout_mode = 2
+text = "Host"
+
+[node name="JoinBtn" type="Button" parent="Menu" unique_id=1511709559]
+layout_mode = 2
+text = "Join"
+
+[node name="IPInput" type="LineEdit" parent="Menu" unique_id=1458325340]
+layout_mode = 2
+placeholder_text = "127.0.0.1"
+alignment = 1
+max_length = 25
+
+[node name="TabPanel" type="PanelContainer" parent="." unique_id=385917938]
+visible = false
+offset_left = 155.0
+offset_top = 1.0
+offset_right = 225.0
+offset_bottom = 37.0
+theme = SubResource("Theme_e85br")
+
+[node name="PlayerList" type="VBoxContainer" parent="TabPanel" unique_id=1487361436]
+layout_mode = 2
+
+[node name="ChatBox" type="VBoxContainer" parent="." unique_id=439097154]
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -86.0
+offset_right = 202.46155
+offset_bottom = 1.0
+grow_vertical = 0
+size_flags_horizontal = 0
+
+[node name="ChatLog" type="RichTextLabel" parent="ChatBox" unique_id=1728339919]
+custom_minimum_size = Vector2(70, 50)
+custom_maximum_size = Vector2(120, -1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("1_c3d4l")
+theme_override_fonts/bold_font = ExtResource("1_c3d4l")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+scroll_following = true
+
+[node name="ChatInput" type="LineEdit" parent="ChatBox" unique_id=1498888782]
+custom_minimum_size = Vector2(0, 10)
+custom_maximum_size = Vector2(90, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_c3d4l")
+placeholder_text = "Enter - чат"
+max_length = 20
+
+[connection signal="pressed" from="Menu/HostBtn" to="." method="_on_host_btn_pressed"]
+[connection signal="pressed" from="Menu/JoinBtn" to="." method="_on_join_btn_pressed"]
